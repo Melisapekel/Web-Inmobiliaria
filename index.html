@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InmoHogar Premium | Tu Inmobiliaria Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            500: '#0284c7',
+                            600: '#025a87',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
+                    <i class="fa-solid fa-house-chimney text-lg animate-pulse"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-slate-900">
+                    Inmo<span class="text-brand-600">Hogar</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+                <a href="#inicio" class="hover:text-brand-600 transition-colors">Inicio</a>
+                <a href="#propiedades" class="hover:text-brand-600 transition-colors">Propiedades</a>
+                <a href="#servicios" class="hover:text-brand-600 transition-colors">Servicios</a>
+                <a href="#nosotros" class="hover:text-brand-600 transition-colors">Nosotros</a>
+                <a href="#contacto" class="hover:text-brand-600 transition-colors">Contacto</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <button onclick="openAdminModal()" class="text-xs font-semibold px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-lock"></i> Panel Administrador
+                </button>
+                <a href="tel:+54911223344" class="text-white bg-brand-600 hover:bg-brand-700 px-5 py-2.5 rounded-xl text-sm font-bold shadow-md shadow-brand-500/20 transition-all duration-200">
+                    <i class="fa-solid fa-phone mr-2"></i>Llamar
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white shadow-lg absolute left-0 right-0 py-4 px-6 space-y-4">
+            <a href="#inicio" class="block text-slate-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Inicio</a>
+            <a href="#propiedades" class="block text-slate-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Propiedades</a>
+            <a href="#servicios" class="block text-slate-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Servicios</a>
+            <a href="#nosotros" class="block text-slate-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Nosotros</a>
+            <a href="#contacto" class="block text-slate-700 font-medium hover:text-brand-600" onclick="toggleMobileMenu()">Contacto</a>
+            <div class="pt-4 border-t border-slate-100 flex flex-col gap-3">
+                <button onclick="openAdminModal(); toggleMobileMenu();" class="w-full text-center py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-lock"></i> Panel Administrador
+                </button>
+                <a href="tel:+54911223344" class="w-full text-center bg-brand-600 text-white py-2.5 rounded-xl font-bold text-sm block">
+                    <i class="fa-solid fa-phone mr-2"></i>Llamar Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section id="inicio" class="relative bg-slate-900 py-24 md:py-32 overflow-hidden flex items-center justify-center">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=1920" 
+                     alt="Casa moderna" 
+                     class="w-full h-full object-cover opacity-30"
+                     onerror="this.src='https://placehold.co/1920x1080/0f172a/ffffff?text=InmoHogar+Premium'">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <span class="inline-block px-4 py-1.5 bg-brand-500/10 border border-brand-500/30 rounded-full text-xs font-semibold text-brand-300 tracking-wider uppercase mb-6 backdrop-blur-sm">
+                    Inmobiliaria Digital Inteligente
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                    Encuentra el hogar de <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-sky-300 to-emerald-400">tus sueños</span> hoy mismo.
+                </h1>
+                <p class="mt-6 text-lg text-slate-300 max-w-2xl mx-auto font-light">
+                    Te acompañamos en todo el proceso de alquiler, compra o venta. Propiedades seleccionadas con los mejores estándares del mercado.
+                </p>
+
+                <!-- Search Form Card -->
+                <div class="mt-10 p-4 md:p-6 bg-white/95 backdrop-blur-lg rounded-2xl md:rounded-3xl shadow-2xl text-slate-800 max-w-4xl mx-auto border border-white/20">
+                    <form id="searchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 text-left">¿Qué buscas?</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-house absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <select id="searchType" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none appearance-none cursor-pointer">
+                                    <option value="">Todos los tipos</option>
+                                    <option value="Casa">Casas</option>
+                                    <option value="Departamento">Departamentos</option>
+                                    <option value="Oficina">Oficinas</option>
+                                    <option value="Terreno">Terrenos</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 text-left">Operación</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-handshake absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <select id="searchOperation" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none appearance-none cursor-pointer">
+                                    <option value="">Cualquiera</option>
+                                    <option value="Venta">En Venta</option>
+                                    <option value="Alquiler">En Alquiler</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 text-left">Precio Máximo (USD)</label>
+                            <div class="relative">
+                                <i class="fa-solid fa-dollar-sign absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="number" id="searchMaxPrice" placeholder="Sin límite" class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <button type="submit" class="w-full py-3 px-6 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/30 transition duration-200 flex items-center justify-center gap-2 text-sm">
+                                <i class="fa-solid fa-magnifying-glass"></i> Buscar Ahora
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="propiedades" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-4">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 tracking-tight">Propiedades Destacadas</h2>
+                    <p class="text-slate-500 mt-2">Explora nuestro catálogo exclusivo actualizado recientemente.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterByQuick('todos')" class="quick-filter-btn px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-full transition shadow-sm" id="btn-todos">Todos</button>
+                    <button onclick="filterByQuick('Venta')" class="quick-filter-btn px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:border-slate-300 text-xs font-bold rounded-full transition" id="btn-venta">Comprar</button>
+                    <button onclick="filterByQuick('Alquiler')" class="quick-filter-btn px-4 py-2 bg-white text-slate-600 border border-slate-200 hover:border-slate-300 text-xs font-bold rounded-full transition" id="btn-alquiler">Alquilar</button>
+                </div>
+            </div>
+
+            <!-- Property Display Area -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <!-- Sidebar Filters (Desktop) -->
+                <aside class="md:col-span-3 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-6 h-fit sticky top-24">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center justify-between">
+                        Filtros Avanzados
+                        <button onclick="resetFilters()" class="text-xs text-brand-600 font-medium hover:underline">Limpiar</button>
+                    </h3>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Ubicación</label>
+                        <select id="sidebarLocation" onchange="applySidebarFilters()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm">
+                            <option value="">Todas las zonas</option>
+                            <option value="Palermo">Palermo</option>
+                            <option value="San Isidro">San Isidro</option>
+                            <option value="Puerto Madero">Puerto Madero</option>
+                            <option value="Belgrano">Belgrano</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Habitaciones Mínimas</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="setBedsFilter(0)" class="beds-btn px-2 py-2 text-xs font-bold border border-slate-200 rounded-lg text-slate-600 bg-white hover:bg-slate-50 transition active-btn">Cualquiera</button>
+                            <button onclick="setBedsFilter(1)" class="beds-btn px-2 py-2 text-xs font-bold border border-slate-200 rounded-lg text-slate-600 bg-white hover:bg-slate-50 transition">1+</button>
+                            <button onclick="setBedsFilter(2)" class="beds-btn px-2 py-2 text-xs font-bold border border-slate-200 rounded-lg text-slate-600 bg-white hover:bg-slate-50 transition">2+</button>
+                            <button onclick="setBedsFilter(3)" class="beds-btn px-2 py-2 text-xs font-bold border border-slate-200 rounded-lg text-slate-600 bg-white hover:bg-slate-50 transition">3+</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-2">Precio Máximo</label>
+                        <input type="range" id="sidebarPriceRange" min="500" max="1000000" step="50000" value="1000000" oninput="updatePriceSlider(this.value)" onchange="applySidebarFilters()" class="w-full accent-brand-600 cursor-pointer">
+                        <div class="flex justify-between text-xs font-bold text-slate-500 mt-1">
+                            <span>USD 500</span>
+                            <span id="priceValueLabel">USD 1M</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Properties Grid Container -->
+                <div class="md:col-span-9">
+                    <div id="noResults" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-200">
+                        <i class="fa-solid fa-circle-info text-slate-300 text-5xl mb-4"></i>
+                        <h4 class="text-xl font-bold text-slate-800">No se encontraron resultados</h4>
+                        <p class="text-slate-400 text-sm mt-1">Prueba a ampliar los criterios de búsqueda o limpia los filtros.</p>
+                        <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-sm transition">Restablecer Búsqueda</button>
+                    </div>
+
+                    <div id="propertyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Dynamic Cards Inserted Here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="bg-slate-100 py-20 border-t border-b border-slate-200/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Nuestra Experiencia</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">¿Por qué elegir InmoHogar?</h2>
+                    <p class="text-slate-500 mt-4 text-base font-light">Ofrecemos soluciones integrales y tecnológicas en todas las etapas del mercado inmobiliario.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 text-xl mb-6">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Tasa de Propiedades Express</h3>
+                        <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                            Evaluamos tu propiedad usando algoritmos avanzados de mercado y referencias de zonas actualizadas al instante de manera gratuita.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 text-xl mb-6">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Gestoría Digital & Transparente</h3>
+                        <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                            Toda la documentación, firmas electrónicas y contratos gestionados en línea de forma ágil, reduciendo burocracia física.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 text-xl mb-6">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Fotografía Profesional & Tours 3D</h3>
+                        <p class="text-slate-500 text-sm mt-3 leading-relaxed">
+                            Resaltamos los mejores atributos de tu propiedad a través de fotografía profesional y visitas virtuales para acelerar tu venta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-brand-600 font-bold text-xs uppercase tracking-widest">Quiénes Somos</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">Liderando la revolución del corretaje inmobiliario digital</h2>
+                    <p class="text-slate-600 mt-6 leading-relaxed">
+                        Fundada con el objetivo de simplificar y democratizar la búsqueda de inmuebles, InmoHogar combina tecnología, datos en tiempo real y expertos dedicados para entregarte una experiencia fluida, rápida y sumamente segura.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mt-8">
+                        <div>
+                            <span class="block text-4xl font-black text-brand-600">98%</span>
+                            <span class="text-sm text-slate-500 font-medium">Clientes satisfechos</span>
+                        </div>
+                        <div>
+                            <span class="block text-4xl font-black text-brand-600">+1.2k</span>
+                            <span class="text-sm text-slate-500 font-medium">Contratos concretados</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&q=80&w=1200" 
+                         alt="Equipo de trabajo" 
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/800x600/e2e8f0/1e293b?text=InmoHogar+Oficina'">
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="bg-slate-950 py-20 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-extrabold tracking-tight">Hablemos sobre tu próximo proyecto</h2>
+                    <p class="text-slate-400 mt-4">
+                        ¿Quieres tasar tu inmueble de forma personalizada o programar una visita guiada? Ponte en contacto con nuestros expertos al instante.
+                    </p>
+                    
+                    <div class="mt-8 space-y-4 text-slate-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-400"></i>
+                            <span>Av. del Libertador 4500, Palermo, Buenos Aires</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-400"></i>
+                            <span>contacto@inmohogarpremium.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-400"></i>
+                            <span>+54 (911) 2233-4455</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Nombre Completo</label>
+                            <input type="text" required placeholder="Ingresa tu nombre" class="w-full bg-slate-950 border border-slate-850 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Email</label>
+                            <input type="email" required placeholder="tucorreo@ejemplo.com" class="w-full bg-slate-950 border border-slate-850 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Mensaje o Inquietud</label>
+                            <textarea rows="4" required placeholder="Estoy interesado en..." class="w-full bg-slate-950 border border-slate-850 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg shadow-brand-500/10 transition">
+                            Enviar Consulta
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl relative">
+            <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-md border border-slate-100 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Gallery Carousel (Simulated) -->
+                <div class="relative bg-slate-100 h-64 md:h-full min-h-[300px]">
+                    <img id="modalImg" src="" alt="Vista Propiedad" class="w-full h-full object-cover">
+                    <span id="modalOpTag" class="absolute top-4 left-4 bg-brand-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full shadow-lg"></span>
+                </div>
+                <!-- Details & Forms -->
+                <div class="p-6 md:p-8 space-y-6">
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <h3 id="modalTitle" class="text-2xl font-extrabold text-slate-900 tracking-tight"></h3>
+                            <span id="modalPrice" class="text-xl font-black text-brand-600 shrink-0"></span>
+                        </div>
+                        <p id="modalLoc" class="text-slate-500 text-sm mt-1.5"></p>
+                    </div>
+
+                    <!-- Amenities list -->
+                    <div class="grid grid-cols-3 gap-4 py-4 border-t border-b border-slate-100">
+                        <div class="text-center bg-slate-50 p-2.5 rounded-xl">
+                            <span class="block text-slate-400 text-xs"><i class="fa-solid fa-bed text-brand-500 mr-1"></i> Hab</span>
+                            <span id="modalBeds" class="font-bold text-slate-800 text-sm"></span>
+                        </div>
+                        <div class="text-center bg-slate-50 p-2.5 rounded-xl">
+                            <span class="block text-slate-400 text-xs"><i class="fa-solid fa-bath text-emerald-500 mr-1"></i> Baños</span>
+                            <span id="modalBaths" class="font-bold text-slate-800 text-sm"></span>
+                        </div>
+                        <div class="text-center bg-slate-50 p-2.5 rounded-xl">
+                            <span class="block text-slate-400 text-xs"><i class="fa-solid fa-maximize text-amber-500 mr-1"></i> Área</span>
+                            <span id="modalSize" class="font-bold text-slate-800 text-sm"></span>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <h4 class="text-xs font-extrabold uppercase text-slate-400 tracking-wider mb-2">Descripción General</h4>
+                        <p id="modalDesc" class="text-slate-600 text-sm leading-relaxed"></p>
+                    </div>
+
+                    <!-- Contact Form Inside Modal -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wide mb-3">Solicitar Información</h4>
+                        <form onsubmit="handleInquirySubmit(event)" class="space-y-3">
+                            <input type="text" placeholder="Tu Nombre" required class="w-full text-xs p-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-500 bg-white">
+                            <input type="tel" placeholder="Tu Celular" required class="w-full text-xs p-2.5 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-500 bg-white">
+                            <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-lg transition shadow-sm">
+                                Agendar Visita
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl p-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-500 flex items-center justify-center border border-slate-200 transition">
+                <i class="fa-solid fa-xmark text-sm"></i>
+            </button>
+            <div class="flex items-center gap-2 mb-6 text-brand-600">
+                <i class="fa-solid fa-toolbox text-xl"></i>
+                <h3 class="text-xl font-extrabold text-slate-900 tracking-tight">Agregar Nueva Propiedad (Simulación)</h3>
+            </div>
+            
+            <form id="addPropertyForm" onsubmit="handleNewProperty(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Nombre de la propiedad</label>
+                    <input type="text" id="propTitle" required placeholder="Ej: Penthouse Moderno en San Isidro" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Tipo de Propiedad</label>
+                        <select id="propType" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm">
+                            <option value="Casa">Casa</option>
+                            <option value="Departamento">Departamento</option>
+                            <option value="Oficina">Oficina</option>
+                            <option value="Terreno">Terreno</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Operación</label>
+                        <select id="propOp" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm">
+                            <option value="Venta">Venta</option>
+                            <option value="Alquiler">Alquiler</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Precio (USD)</label>
+                        <input type="number" id="propPrice" required placeholder="320000" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Ubicación (Zona)</label>
+                        <select id="propLoc" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm">
+                            <option value="Palermo">Palermo</option>
+                            <option value="San Isidro">San Isidro</option>
+                            <option value="Puerto Madero">Puerto Madero</option>
+                            <option value="Belgrano">Belgrano</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Habitaciones</label>
+                        <input type="number" id="propBeds" required placeholder="3" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Baños</label>
+                        <input type="number" id="propBaths" required placeholder="2" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Área (m²)</label>
+                        <input type="number" id="propSize" required placeholder="120" class="w-full p-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">URL de la Imagen (Opcional)</label>
+                    <input type="url" id="propImg" placeholder="https://..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Breve Descripción</label>
+                    <textarea id="propDesc" rows="3" required placeholder="Describa la propiedad detalladamente..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:ring-1 focus:ring-brand-500 resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-lg transition">
+                    Guardar Propiedad
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-slate-900 text-white px-5 py-4 rounded-2xl flex items-center gap-3 shadow-xl transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+        <div id="toastIcon" class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-white text-xs">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <span id="toastMsg" class="text-sm font-semibold">Propiedad agregada con éxito</span>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Bubble Trigger Button -->
+        <button id="chatToggle" onclick="toggleChat()" class="w-14 h-14 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-2xl relative transition-all duration-300 hover:scale-105">
+            <i class="fa-solid fa-message text-xl"></i>
+            <span class="absolute -top-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white animate-bounce"></span>
+        </button>
+
+        <!-- Chat Panel Window -->
+        <div id="chatPanel" class="hidden absolute bottom-18 right-0 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col h-[500px]">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-brand-600 to-brand-700 p-4 text-white flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">Asistente Virtual</h4>
+                        <span class="text-[10px] text-emerald-300 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> En línea</span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Message Panel Body -->
+            <div id="chatMessages" class="flex-grow p-4 space-y-4 overflow-y-auto custom-scrollbar bg-slate-50 text-xs">
+                <div class="flex gap-2 items-start">
+                    <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center text-[10px] shrink-0 font-bold">IH</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 max-w-[80%]">
+                        ¡Hola! Soy el asistente virtual de InmoHogar. ¿Qué tipo de inmueble estás buscando o en qué zona te interesaría?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pre-defined quick chips -->
+            <div class="p-2 border-t border-slate-100 flex gap-2 overflow-x-auto whitespace-nowrap custom-scrollbar bg-white">
+                <button onclick="chatQuickSend('Quiero alquilar un depto')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 rounded-full font-bold transition">Quiero alquilar depto</button>
+                <button onclick="chatQuickSend('Requisitos para comprar')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 rounded-full font-bold transition">Requisitos compra</button>
+                <button onclick="chatQuickSend('Tasar mi propiedad')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 rounded-full font-bold transition">Tasar mi casa</button>
+            </div>
+
+            <!-- Input area -->
+            <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-slate-100 bg-white flex gap-2">
+                <input id="chatInput" type="text" placeholder="Escribe tu mensaje..." class="flex-grow border border-slate-200 rounded-xl px-3 text-xs focus:outline-none focus:ring-1 focus:ring-brand-500">
+                <button type="submit" class="w-9 h-9 bg-brand-600 hover:bg-brand-700 text-white rounded-xl flex items-center justify-center shrink-0 transition">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-2 text-white">
+                    <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center">
+                        <i class="fa-solid fa-house-chimney text-sm"></i>
+                    </div>
+                    <span class="text-lg font-bold">InmoHogar</span>
+                </div>
+                <p class="text-xs leading-relaxed">
+                    Tu portal de confianza para alquilar, vender y comprar con herramientas de simulación interactiva inteligentes.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Secciones</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#inicio" class="hover:text-brand-400 transition">Inicio</a></li>
+                    <li><a href="#propiedades" class="hover:text-brand-400 transition">Propiedades</a></li>
+                    <li><a href="#servicios" class="hover:text-brand-400 transition">Servicios</a></li>
+                    <li><a href="#contacto" class="hover:text-brand-400 transition">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Zonas populares</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" onclick="sidebarQueryZone('Palermo')" class="hover:text-brand-400 transition">Palermo</a></li>
+                    <li><a href="#" onclick="sidebarQueryZone('San Isidro')" class="hover:text-brand-400 transition">San Isidro</a></li>
+                    <li><a href="#" onclick="sidebarQueryZone('Puerto Madero')" class="hover:text-brand-400 transition">Puerto Madero</a></li>
+                    <li><a href="#" onclick="sidebarQueryZone('Belgrano')" class="hover:text-brand-400 transition">Belgrano</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Información Legal</h4>
+                <p class="text-xs leading-relaxed mb-4">Matrícula CUCICBA N° 12456. Todos los derechos reservados.</p>
+                <span class="text-slate-500 text-[11px] block">&copy; 2026 InmoHogar Premium.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let properties = [
+            {
+                id: 1,
+                title: "Exclusivo Triplex con Vista al Río",
+                type: "Departamento",
+                operation: "Venta",
+                price: 780000,
+                location: "Puerto Madero",
+                beds: 3,
+                baths: 4,
+                size: 210,
+                desc: "Triplex espectacular en las emblemáticas torres de Puerto Madero, con ventanales de piso a techo, amenities de primer nivel que incluyen pileta cubierta/descubierta climatizada, y seguridad las 24hs.",
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=600"
+            },
+            {
+                id: 2,
+                title: "Casa de Campo Moderna & Piscina",
+                type: "Casa",
+                operation: "Venta",
+                price: 490000,
+                location: "San Isidro",
+                beds: 4,
+                baths: 3,
+                size: 320,
+                desc: "Una propiedad impresionante rodeada de naturaleza con diseño industrial, amplios ambientes, quincho con parrilla moderna, suite principal con vestidor y jacuzzi.",
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=600"
+            },
+            {
+                id: 3,
+                title: "Semipiso Premium de Diseño",
+                type: "Departamento",
+                operation: "Alquiler",
+                price: 2400,
+                location: "Palermo",
+                beds: 2,
+                baths: 2,
+                size: 115,
+                desc: "Semipiso super luminoso sobre Boulevard Cerviño. Reformado a nuevo con materiales importados, balcón corrido al frente, cocina americana y cochera fija.",
+                img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=600"
+            },
+            {
+                id: 4,
+                title: "Oficina Corporativa Prime",
+                type: "Oficina",
+                operation: "Alquiler",
+                price: 5200,
+                location: "Puerto Madero",
+                beds: 0,
+                baths: 2,
+                size: 350,
+                desc: "Excelente planta libre corporativa en el corazón de Puerto Madero. Edificio AAA con vidrios DVH, pisoducto, climatización VRV individual y accesibilidad perfecta.",
+                img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=600"
+            },
+            {
+                id: 5,
+                title: "Casa Familiar con Amplio Jardín",
+                type: "Casa",
+                operation: "Venta",
+                price: 380000,
+                location: "San Isidro",
+                beds: 3,
+                baths: 2,
+                size: 240,
+                desc: "Clásica casa racionalista con una distribución excelente, ideal para familias. Amplia cocina comedor, living con hogar, y jardín parquizado con pileta.",
+                img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=600"
+            },
+            {
+                id: 6,
+                title: "Loft de Estilo Industrial",
+                type: "Departamento",
+                operation: "Alquiler",
+                price: 1300,
+                location: "Belgrano",
+                beds: 1,
+                baths: 1,
+                size: 85,
+                desc: "Un loft increíble con detalles de ladrillo a la vista, techos de doble altura, entrepiso, ventanales históricos de fábrica, cocina integrada y un gran ambiente de diseño.",
+                img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=600"
+            }
+        ];
+
+        let selectedBedsFilter = 0;
+        let selectedQuickFilter = 'todos';
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            renderProperties(properties);
+            setupSearchEngine();
+        };
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        function renderProperties(list) {
+            const grid = document.getElementById('propertyGrid');
+            const noResults = document.getElementById('noResults');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                noResults.classList.remove('hidden');
+                grid.classList.add('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            list.forEach(prop => {
+                const card = document.createElement('div');
+                card.className = "group bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer";
+                card.setAttribute('onclick', `openDetailModal(${prop.id})`);
+
+                const fallbackUrl = `https://placehold.co/600x400/e2e8f0/1e293b?text=${encodeURIComponent(prop.title)}`;
+
+                card.innerHTML = `
+                    <div class="relative h-48 sm:h-56 overflow-hidden bg-slate-100 shrink-0">
+                        <img src="${prop.img || fallbackUrl}" 
+                             alt="${prop.title}" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                             onerror="this.src='${fallbackUrl}'">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 bg-white/95 backdrop-blur-sm text-slate-800 font-extrabold text-[10px] rounded-full uppercase tracking-wider shadow-sm">
+                            ${prop.type}
+                        </span>
+                        <span class="absolute top-3.5 right-3.5 px-3 py-1 bg-brand-600 text-white font-extrabold text-[10px] rounded-full uppercase tracking-wider shadow-md">
+                            ${prop.operation === 'Venta' ? 'Compra' : 'Alquiler'}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <span class="text-brand-600 font-bold text-[10px] tracking-wider uppercase">${prop.location}</span>
+                            <h4 class="text-base font-extrabold text-slate-900 mt-1 leading-snug group-hover:text-brand-600 transition duration-200">
+                                ${prop.title}
+                            </h4>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100">
+                            <div class="flex items-center justify-between">
+                                <span class="text-base font-black text-slate-900">
+                                    ${prop.operation === 'Alquiler' ? `USD ${prop.price.toLocaleString()}/mes` : `USD ${prop.price.toLocaleString()}`}
+                                </span>
+                                <div class="flex gap-2.5 text-xs text-slate-400 font-semibold">
+                                    <span><i class="fa-solid fa-bed text-brand-500 mr-1"></i> ${prop.beds}</span>
+                                    <span><i class="fa-solid fa-maximize text-amber-500 mr-1"></i> ${prop.size}m²</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProperties() {
+            // Search form values
+            const typeVal = document.getElementById('searchType').value;
+            const opVal = document.getElementById('searchOperation').value;
+            const maxPriceVal = parseFloat(document.getElementById('searchMaxPrice').value) || Infinity;
+
+            // Sidebar values
+            const locVal = document.getElementById('sidebarLocation').value;
+            const sidebarPriceMax = parseFloat(document.getElementById('sidebarPriceRange').value);
+
+            let filtered = properties.filter(prop => {
+                // Match search type
+                if (typeVal && prop.type !== typeVal) return false;
+                
+                // Match operation (combine quick filter and top bar operation)
+                let finalOp = opVal;
+                if (selectedQuickFilter !== 'todos') {
+                    finalOp = selectedQuickFilter;
+                }
+                if (finalOp && prop.operation !== finalOp) return false;
+
+                // Match prices
+                if (prop.price > maxPriceVal) return false;
+                if (prop.price > sidebarPriceMax) return false;
+
+                // Match Location
+                if (locVal && prop.location !== locVal) return false;
+
+                // Match Beds
+                if (selectedBedsFilter > 0 && prop.beds < selectedBedsFilter) return false;
+
+                return true;
+            });
+
+            renderProperties(filtered);
+        }
+
+        function setupSearchEngine() {
+            document.getElementById('searchForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                filterProperties();
+                // Smooth scroll to property list
+                document.getElementById('propiedades').scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+
+        // Apply filters when slider or sidebar inputs change
+        function applySidebarFilters() {
+            filterProperties();
+        }
+
+        function updatePriceSlider(val) {
+            const label = document.getElementById('priceValueLabel');
+            if (val >= 1000000) {
+                label.innerText = "USD 1M+";
+            } else if (val >= 1000) {
+                label.innerText = `USD ${(val / 1000).toFixed(0)}k`;
+            } else {
+                label.innerText = `USD ${val}`;
+            }
+        }
+
+        function setBedsFilter(beds) {
+            selectedBedsFilter = beds;
+            const buttons = document.querySelectorAll('.beds-btn');
+            buttons.forEach((btn, index) => {
+                if (index === beds) {
+                    btn.classList.add('bg-brand-600', 'text-white', 'border-brand-600');
+                    btn.classList.remove('text-slate-600', 'bg-white', 'border-slate-200');
+                } else {
+                    btn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+                    btn.classList.add('text-slate-600', 'bg-white', 'border-slate-200');
+                }
+            });
+            filterProperties();
+        }
+
+        // Quick Top Action Filter Toggles
+        function filterByQuick(type) {
+            selectedQuickFilter = type;
+            const buttons = document.querySelectorAll('.quick-filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'border-brand-600');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+            });
+
+            if (type === 'todos') {
+                document.getElementById('btn-todos').className = "quick-filter-btn px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-full transition shadow-sm";
+            } else if (type === 'Venta') {
+                document.getElementById('btn-venta').className = "quick-filter-btn px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-full transition shadow-sm";
+            } else {
+                document.getElementById('btn-alquiler').className = "quick-filter-btn px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-full transition shadow-sm";
+            }
+            filterProperties();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchForm').reset();
+            document.getElementById('sidebarLocation').value = "";
+            document.getElementById('sidebarPriceRange').value = 1000000;
+            updatePriceSlider(1000000);
+            selectedQuickFilter = 'todos';
+            selectedBedsFilter = 0;
+            
+            // reset quick buttons styling
+            filterByQuick('todos');
+            setBedsFilter(0);
+            
+            renderProperties(properties);
+        }
+
+        function sidebarQueryZone(zone) {
+            document.getElementById('sidebarLocation').value = zone;
+            applySidebarFilters();
+            document.getElementById('propiedades').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openDetailModal(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+
+            const fallbackUrl = `https://placehold.co/600x400/e2e8f0/1e293b?text=${encodeURIComponent(prop.title)}`;
+
+            document.getElementById('modalTitle').innerText = prop.title;
+            document.getElementById('modalLoc').innerText = prop.location;
+            document.getElementById('modalPrice').innerText = prop.operation === 'Alquiler' ? `USD ${prop.price.toLocaleString()}/mes` : `USD ${prop.price.toLocaleString()}`;
+            document.getElementById('modalOpTag').innerText = prop.operation === 'Venta' ? 'Compra/Venta' : 'Alquiler';
+            document.getElementById('modalBeds').innerText = prop.beds;
+            document.getElementById('modalBaths').innerText = prop.baths;
+            document.getElementById('modalSize').innerText = `${prop.size} m²`;
+            document.getElementById('modalDesc').innerText = prop.desc;
+            
+            const modalImg = document.getElementById('modalImg');
+            modalImg.src = prop.img || fallbackUrl;
+            modalImg.onerror = function() { this.src = fallbackUrl; };
+
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function handleNewProperty(event) {
+            event.preventDefault();
+            
+            const title = document.getElementById('propTitle').value;
+            const type = document.getElementById('propType').value;
+            const operation = document.getElementById('propOp').value;
+            const price = parseFloat(document.getElementById('propPrice').value);
+            const location = document.getElementById('propLoc').value;
+            const beds = parseInt(document.getElementById('propBeds').value);
+            const baths = parseInt(document.getElementById('propBaths').value);
+            const size = parseInt(document.getElementById('propSize').value);
+            const img = document.getElementById('propImg').value;
+            const desc = document.getElementById('propDesc').value;
+
+            const newProp = {
+                id: properties.length + 1,
+                title,
+                type,
+                operation,
+                price,
+                location,
+                beds,
+                baths,
+                size,
+                desc,
+                img: img || null
+            };
+
+            properties.unshift(newProp); // add to top of array
+            renderProperties(properties);
+            closeAdminModal();
+            document.getElementById('addPropertyForm').reset();
+            
+            showToast("¡Propiedad añadida al catálogo con éxito!");
+            document.getElementById('propiedades').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            showToast("¡Gracias por contactarnos! Un agente te responderá pronto.");
+            event.target.reset();
+        }
+
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            closeDetailModal();
+            showToast("¡Solicitud enviada! Nos pondremos en contacto para coordinar la visita.");
+            event.target.reset();
+        }
+
+        function toggleChat() {
+            const chatPanel = document.getElementById('chatPanel');
+            chatPanel.classList.toggle('hidden');
+        }
+
+        function handleChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatInput');
+            const messageText = input.value.trim();
+            if (!messageText) return;
+
+            addChatMessage(messageText, true);
+            input.value = '';
+
+            // Simulate assistant response
+            setTimeout(() => {
+                const reply = generateBotReply(messageText);
+                addChatMessage(reply, false);
+            }, 800);
+        }
+
+        function chatQuickSend(text) {
+            addChatMessage(text, true);
+            setTimeout(() => {
+                const reply = generateBotReply(text);
+                addChatMessage(reply, false);
+            }, 800);
+        }
+
+        function addChatMessage(text, isUser) {
+            const container = document.getElementById('chatMessages');
+            const msgRow = document.createElement('div');
+            msgRow.className = `flex gap-2 items-start ${isUser ? 'justify-end' : ''}`;
+
+            if (isUser) {
+                msgRow.innerHTML = `
+                    <div class="bg-brand-600 text-white p-3 rounded-2xl rounded-tr-none shadow-sm max-w-[80%]">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                msgRow.innerHTML = `
+                    <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center text-[10px] shrink-0 font-bold">IH</div>
+                    <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-100 text-slate-700 max-w-[80%]">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            container.appendChild(msgRow);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function generateBotReply(userMessage) {
+            const msg = userMessage.toLowerCase();
+            if (msg.includes('alquilar') || msg.includes('alquiler') || msg.includes('depto')) {
+                return "Excelente decisión. En alquileres contamos con lofts modernos en Belgrano y semipisos premium en Palermo. ¿Te interesaría agendar una visita virtual o presencial para alguno?";
+            }
+            if (msg.includes('comprar') || msg.includes('requisito') || msg.includes('venta')) {
+                return "Para comprar un inmueble usualmente solicitamos reserva formal, fotocopia de DNI/Pasaporte y la firma de un boleto de compra-venta. ¿Tienes alguna propiedad vista en nuestro catálogo que te interese?";
+            }
+            if (msg.includes('tasar') || msg.includes('tasa') || msg.includes('mi casa')) {
+                return "¡Por supuesto! Para tasar de forma gratuita e instantánea puedes presionar el botón 'Panel Administrador' arriba para registrar los datos técnicos de tu casa, o escribirnos un correo directo a tasaciones@inmohogar.com.";
+            }
+            return "Entendido. Un asesor comercial especializado se pondrá en contacto contigo en los próximos 15 minutos para guiarte de forma totalmente personalizada.";
+        }
+    </script>
+</body>
+</html>
